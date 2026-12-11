@@ -8,7 +8,7 @@ import JsonLd from "@/components/layout/JsonLd";
 import SiteEffects from "@/components/layout/SiteEffects";
 import SvgSprite from "@/components/layout/SvgSprite";
 import TombolWhatsApp from "@/components/layout/TombolWhatsApp";
-import { GA_ID, SITE_URL } from "@/lib/site";
+import { GA_ID, GOOGLE_ADS_TAG_ID, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -96,6 +96,25 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             Dibatasi ke produksi supaya `bun run dev` dan uji Playwright tidak
             mengotori laporan dengan kunjungan yang bukan pengunjung. */}
         {process.env.NODE_ENV === "production" && <GoogleAnalytics gaId={GA_ID} />}
+
+        {/* Google tag dari Google Ads (wadah GTM). Isinya disalin persis dari
+            layar onboarding Google Ads; dimuat afterInteractive dan hanya di
+            produksi, sama seperti Analytics di atas. Konversi klik wa.me
+            dipasang di dalam wadah ini, bukan di kode. */}
+        {process.env.NODE_ENV === "production" && (
+          <>
+            <Script
+              id="google-ads-tag"
+              src={`https://www.googletagmanager.com/gtm.js?id=${GOOGLE_ADS_TAG_ID}`}
+              strategy="afterInteractive"
+            />
+            <Script id="google-ads-tag-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`}
+            </Script>
+          </>
+        )}
       </body>
     </html>
   );
