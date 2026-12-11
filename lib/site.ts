@@ -31,6 +31,13 @@ export const SITE_URL = "https://www.adirafinances.com";
  */
 export const GA_ID = "G-BXQHX3BE9S";
 
+/**
+ * Google tag dari akun Google Ads (wadah GTM yang dibuat Google Ads saat
+ * onboarding, Des 2026). Konversi klik WhatsApp diatur di dalam wadah ini
+ * lewat tagmanager.google.com — lihat docs/strategi-google-ads.md §4.
+ */
+export const GOOGLE_ADS_TAG_ID = "GTM-T9L8R4HQ";
+
 /** Entitas pembiayaan — berizin & diawasi OJK. */
 export const ADIRA = {
   nama: "PT Adira Dinamika Multi Finance, Tbk",
